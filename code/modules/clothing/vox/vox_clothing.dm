@@ -183,7 +183,6 @@
 	inhand_icon_state = "security"
 
 	worn_block = TRUE
-
 	var/mob/living/user = null
 	var/charges = 3
 	var/max_charges = 3
@@ -278,7 +277,6 @@
 
 /obj/item/storage/belt/military/assault/shield/hit_reaction(mob/living/carbon/human/owner, atom/movable/hitby, attack_text = "the attack", final_block_chance = 0, damage = 0, attack_type = MELEE_ATTACK)
 	. = ..()
-
 	if(!on)
 		return
 	//No wearer? No block.
@@ -304,7 +302,7 @@
 	spark_system.set_up(5, TRUE, src)
 	spark_system.start()
 
-	COOLDOWN_START(src, recently_hit_cd, 1 SECOND)
+	COOLDOWN_START(src, recently_hit_cd, 1 SECONDS)
 	COOLDOWN_START(src, charge_add_cd, 10 SECONDS)
 
 	charges--

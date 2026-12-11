@@ -960,7 +960,7 @@
 	var/emote = pick("cough", "wheeze", "sneeze", "gasp", "faint")
 	breather.emote("[emote]")
 
-	var/ratio = (breath.gases[/datum/gas/oxygen][MOLES] / safe_oxygen_max) * 10
+	var/ratio = (breath.moles[/datum/gas/oxygen] / safe_oxygen_max) * 10
 	breather.adjustToxLoss(clamp(ratio, 10, 20))
 	breather.throw_alert(ALERT_TOO_MUCH_OXYGEN, /atom/movable/screen/alert/too_much_oxy)
 
